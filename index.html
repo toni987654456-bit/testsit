@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Көк тест сайты</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e0f0ff;
+            padding: 40px;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 30px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 5px solid #3399ff;
+            background: #f0f8ff;
+            border-radius: 8px;
+        }
+        .question p {
+            font-weight: 600;
+            color: #003366;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px 12px;
+            background: #cce6ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        label:hover {
+            background: #99ccff;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #3399ff;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #3399ff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #007acc;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #003366;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>1-ші сабақ тест</h2>
+
+    <form id="quizForm">
+
+        <input type="text" id="username" placeholder="Атыңызды енгізіңіз..." required>
+
+        <div class="question">
+            <p>1. Python қандай тіл?</p>
+            <label><input type="radio" name="q1" value="a"> A) Бағдарламалау тілі</label>
+            <label><input type="radio" name="q1" value="b"> B) Операциялық жүйе</label>
+            <label><input type="radio" name="q1" value="c"> C) Браузер</label>
+            <label><input type="radio" name="q1" value="d"> D) Ойын</label>
+        </div>
+
+        <div class="question">
+            <p>2. HTML не үшін қолданылады?</p>
+            <label><input type="radio" name="q2" value="a"> A) Дизайн</label>
+            <label><input type="radio" name="q2" value="b"> B) Сайт құрылымы</label>
+            <label><input type="radio" name="q2" value="c"> C) Деректер базасы</label>
+            <label><input type="radio" name="q2" value="d"> D) Сервер</label>
+        </div>
+
+        <div class="question">
+            <p>3. CSS не үшін керек?</p>
+            <label><input type="radio" name="q3" value="a"> A) Стиль беру</label>
+            <label><input type="radio" name="q3" value="b"> B) Код компиляциялау</label>
+            <label><input type="radio" name="q3" value="c"> C) Сервер басқару</label>
+            <label><input type="radio" name="q3" value="d"> D) Антивирус</label>
+        </div>
+
+        <div class="question">
+            <p>4. JavaScript не істейді?</p>
+            <label><input type="radio" name="q4" value="a"> A) Сурет салады</label>
+            <label><input type="radio" name="q4" value="b"> B) Сайтты интерактивті етеді</label>
+            <label><input type="radio" name="q4" value="c"> C) Компьютерді өшіреді</label>
+            <label><input type="radio" name="q4" value="d"> D) Вирус жасайды</label>
+        </div>
+
+        <div class="question">
+            <p>5. AI деген не?</p>
+            <label><input type="radio" name="q5" value="a"> A) Жасанды интеллект</label>
+            <label><input type="radio" name="q5" value="b"> B) Интернет</label>
+            <label><input type="radio" name="q5" value="c"> C) Процессор</label>
+            <label><input type="radio" name="q5" value="d"> D) Монитор</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Нәтиже шығару</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    const username = document.getElementById('username').value.trim();
+    if (!username) {
+        alert("Атыңызды енгізіңіз!");
+        return;
+    }
+
+    const correct = {
+        q1: "a",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "a"
+    };
+
+    let score = 0;
+
+    for (let key in correct) {
+        let answer = document.querySelector(`input[name="${key}"]:checked`);
+        if (answer && answer.value === correct[key]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerText = 
+        username + ", сіздің нәтижеңіз: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
